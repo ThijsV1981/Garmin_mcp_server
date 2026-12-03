@@ -16,9 +16,8 @@
     "ALLOWED_REDIRECT_HOSTS": "claude.ai,claude.com"
   },
   "kv_namespaces": [
-    // OAuth clients, grants and tokens (stored hashed). Create it with:
-    //   npx wrangler kv namespace create OAUTH_KV
-    // and paste the id it prints here.
-    { "binding": "OAUTH_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+    // OAuth clients, grants and tokens (stored hashed). No id needed:
+    // `wrangler deploy` creates the namespace on first deploy and keeps it linked.
+    { "binding": "OAUTH_KV" }
   ]
 }

@@ -20,15 +20,7 @@ npm install
 npx wrangler login
 ```
 
-### 2. KV-namespace voor OAuth
-
-```bash
-npx wrangler kv namespace create OAUTH_KV
-```
-
-Zet de `id` die dit print in `wrangler.jsonc` op de plek van `REPLACE_WITH_KV_NAMESPACE_ID`. Hierin staan de OAuth-koppelingen (tokens alleen als hash).
-
-### 3. Secrets zetten
+### 2. Secrets zetten
 
 `wrangler secret put` vraagt zelf om de waarde met een verborgen prompt, dus niets komt in je shell-historie of in de repo:
 
@@ -40,16 +32,16 @@ npx wrangler secret put INTERVALS_API_KEY         # optioneel: intervals.icu →
 
 De eerste `secret put` maakt de Worker `garmin-mcp-thijs` aan als die nog niet bestaat.
 
-### 4. Deployen en checken
+### 3. Deployen en checken
 
 ```bash
 npx wrangler deploy
 curl https://garmin-mcp-thijs.<jouw-subdomein>.workers.dev/healthz    # verwacht {"ok":true}
 ```
 
-`wrangler deploy` print de exacte URL.
+`wrangler deploy` print de exacte URL. Bij de eerste deploy maakt hij ook zelf de KV-namespace `OAUTH_KV` aan (voor de OAuth-koppelingen, tokens alleen als hash) en houdt die daarna gekoppeld; je hoeft geen id in te vullen.
 
-### 5. Koppelen in claude.ai
+### 4. Koppelen in claude.ai
 
 Voeg een custom connector toe met URL `https://garmin-mcp-thijs.<jouw-subdomein>.workers.dev/mcp` (of vervang de URL van de bestaande Fly-connector). Je komt op dezelfde donkere inlogpagina: wachtwoord invullen, klaar. Daarna blijft de koppeling geldig zolang hij binnen 90 dagen ververst wordt.
 
